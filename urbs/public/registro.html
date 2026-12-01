@@ -28,7 +28,9 @@
   </script>
    <link rel="stylesheet" href="assets/css/platform-nav.css?v=20261127-scroll"/>
   <script defer src="assets/js/platform-nav.js?v=20261127-scroll"></script>
- </head>
+ <link rel="stylesheet" href="assets/css/registro-studio.css?v=7">
+<script defer src="assets/js/registro-studio.js?v=7"></script>
+</head>
  <body class="app-page form-page-body">
   <a class="skip-link" href="#registro-conteudo">
    Pular para o conteúdo
@@ -148,19 +150,26 @@
          </div>
       </div>
    </div>
-  <main class="form-page" id="registro-conteudo">
-   <div class="form-heading">
-    <h1 id="report-page-title">Registrar ocorrência</h1>
-    <span class="form-context"><span aria-hidden="true" class="status-dot"></span> Montes Claros, MG</span>
-   </div>
-   <form class="report-form" id="report-form">
-    <div class="registration-grid">
-     <section aria-labelledby="report-details-title" class="registration-panel">
-      <div class="form-section-title">
-       <h2 id="report-details-title">O que aconteceu?</h2>
+  <main class="form-page urbs-studio" id="registro-conteudo">
+  <div class="studio-heading">
+    <div><a class="studio-back" href="mapa.html">← Mapa de ocorrências</a><h1 id="report-page-title">Registrar ocorrência<span aria-hidden="true">.</span></h1></div>
+    <p>Identifique o local e descreva o que encontrou.<br>Uma contribuição para Montes Claros.</p>
+  </div>
+  <form class="report-form" id="report-form">
+    <section class="registration-panel location-panel studio-location" aria-labelledby="report-location-title">
+      <div class="studio-map-head"><h2 id="report-location-title">Onde aconteceu?</h2><button class="studio-expand" type="button" id="studio-expand" aria-expanded="false" aria-controls="picker-map"><span aria-hidden="true">⤢</span> Ampliar mapa</button></div>
+      <div class="picker-map-wrap">
+        <div class="picker-map-toolbar"><span>Selecione um ponto</span><button class="locate-button" id="use-location" type="button"><span aria-hidden="true">◎</span> Usar minha localização</button></div>
+        <div id="picker-map" role="application" aria-label="Selecione a localização da ocorrência no mapa" aria-describedby="coordinates"></div>
+        <div aria-live="polite" class="picker-coordinates" id="coordinates">Toque ou clique no mapa. Você pode arrastar o pino para ajustar.</div>
       </div>
-      <label for="category">Categoria</label>
-      <select id="category" name="category" required="">
+      <div class="studio-address"><label for="address">Endereço ou referência <small>Opcional</small></label><input autocomplete="street-address" id="address" maxlength="140" name="address" placeholder="Ex.: Praça da Matriz, Centro"></div>
+      <input id="latitude" name="latitude" type="hidden"><input id="longitude" name="longitude" type="hidden">
+    </section>
+    <section class="registration-panel studio-story" aria-labelledby="report-details-title">
+      <div class="studio-story-header"><h2 id="report-details-title">O que aconteceu?</h2><span class="studio-location-state" id="studio-location-state">Local ainda não definido</span></div>
+      <div class="studio-category"><label for="category" id="studio-category-label">Tipo de ocorrência</label>
+        <select id="category" name="category" required="">
        <option value="">
         Selecione uma categoria
        </option>
@@ -186,44 +195,22 @@
         Outro
        </option>
       </select>
-      <label for="title">Título da ocorrência</label>
-      <input id="title" maxlength="90" name="title" placeholder="Ex.: Buraco perto da praça" required=""/>
-      <label for="description">Descrição</label>
-      <textarea aria-describedby="character-count" id="description" maxlength="700" name="description" placeholder="Descreva o que você observou e como isso afeta o local." required="" rows="5"></textarea>
-      <div class="character-count" id="character-count"><span id="description-count">0</span> / 700 caracteres</div>
-     </section>
-     <section aria-labelledby="report-location-title" class="registration-panel location-panel">
-      <div class="form-section-title">
-       <h2 id="report-location-title">Onde aconteceu?</h2>
+        <div class="studio-categories" id="studio-categories" role="group" aria-labelledby="studio-category-label" hidden></div>
+        <p id="studio-category-error" class="studio-error" hidden>Selecione uma categoria.</p>
       </div>
-      <label for="address">Rua, bairro ou referência <small>Opcional</small></label>
-      <input autocomplete="street-address" id="address" maxlength="140" name="address" placeholder="Ex.: Praça da Matriz, Centro"/>
-      <div class="picker-map-wrap">
-       <div class="picker-map-toolbar">
-        <span>Marque o ponto no mapa</span>
-        <button class="locate-button" id="use-location" type="button">
-         <span aria-hidden="true">◎</span> Usar minha localização
-        </button>
-       </div>
-       <div aria-describedby="coordinates" aria-label="Selecione a localização da ocorrência no mapa" id="picker-map" role="application"></div>
-       <div aria-live="polite" class="picker-coordinates" id="coordinates">Toque ou clique no mapa. Você pode arrastar o pino para ajustar.</div>
+      <div class="studio-writing">
+        <div><label for="title">Título</label><input id="title" maxlength="90" name="title" placeholder="Ex.: Buraco perto da praça" required></div>
+        <div><label for="description">Descrição</label><textarea id="description" name="description" maxlength="700" rows="4" required aria-describedby="character-count" placeholder="O que está acontecendo neste local?"></textarea><div class="character-count" id="character-count"><span id="description-count">0</span> / 700 caracteres</div></div>
       </div>
-      <input id="latitude" name="latitude" type="hidden"/>
-      <input id="longitude" name="longitude" type="hidden"/>
-     </section>
-    </div>
-    <div class="registration-footer">
-     <p aria-live="polite" class="form-feedback" id="form-feedback" role="status"></p>
-     <div class="form-actions">
-      <a class="text-link" href="mapa.html">Cancelar</a>
-      <button class="submit-button occurrence-primary" type="submit">
-       <span id="report-submit-label">Salvar ocorrência</span> <span aria-hidden="true">↗</span>
-      </button>
-     </div>
-    </div>
-   </form>
-   <p class="local-notice"><strong>Projeto acadêmico independente.</strong> O envio salva o registro no banco MySQL do projeto, mas não comunica a Prefeitura. Evite incluir informações pessoais.</p>
-  </main>
+      <div class="registration-footer studio-actions">
+        <p aria-live="polite" class="form-feedback" id="form-feedback" role="status"></p>
+        <span class="studio-ready" id="studio-ready" aria-live="polite">Complete o registro para continuar.</span>
+        <div class="form-actions"><a class="text-link" href="mapa.html">Cancelar</a><button class="submit-button occurrence-primary" type="submit"><span id="report-submit-label">Salvar ocorrência</span><span aria-hidden="true">↗</span></button></div>
+      </div>
+    </section>
+  </form>
+  <p class="local-notice">Projeto acadêmico independente. Os registros não são encaminhados à Prefeitura. Evite incluir informações pessoais.</p>
+</main>
   <footer class="app-footer">
    <span>
     URBS · PROJETO ACADÊMICO
